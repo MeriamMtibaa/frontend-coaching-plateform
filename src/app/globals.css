@@ -1,0 +1,523 @@
+@import "tailwindcss";
+
+:root {
+  --brand-turquoise: #40e0d0;
+  --brand-water: #a6cbd3;
+  --brand-violet: #8a2be2;
+  --brand-indigo: #4b0082;
+  --brand-white: #ffffff;
+
+  --background: #f8fcfd;
+  --foreground: #4b0082;
+  --muted: #6f6e96;
+  --border: rgba(138, 43, 226, 0.14);
+  --card: rgba(255, 255, 255, 0.94);
+  --primary: #8a2be2;
+  --primary-dark: #4b0082;
+  --primary-soft: rgba(166, 203, 211, 0.28);
+  --secondary-soft: rgba(166, 203, 211, 0.18);
+  --success-soft: rgba(64, 224, 208, 0.16);
+  --success: #40e0d0;
+  --gold: #8a2be2;
+  --gold-soft: #ffffff;
+  --shadow-soft: 0 18px 45px rgba(75, 0, 130, 0.11);
+  --shadow-card: 0 12px 34px rgba(75, 0, 130, 0.09);
+
+  --gradient-spiritual: linear-gradient(135deg, var(--brand-turquoise) 0%, var(--brand-violet) 100%);
+  --gradient-soft: linear-gradient(180deg, var(--brand-white) 0%, rgba(166, 203, 211, 0.18) 100%);
+  --gradient-night: linear-gradient(135deg, var(--brand-indigo) 0%, var(--brand-violet) 100%);
+
+  --glow-turquoise:
+    0 0 0 1px rgba(64, 224, 208, 0.12),
+    0 0 28px rgba(64, 224, 208, 0.22);
+  --glow-violet:
+    0 0 0 1px rgba(138, 43, 226, 0.14),
+    0 0 28px rgba(138, 43, 226, 0.22);
+  --glow-gold-subtle:
+    0 0 0 1px rgba(215, 177, 94, 0.14),
+    0 0 22px rgba(215, 177, 94, 0.14);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-brand-turquoise: var(--brand-turquoise);
+  --color-brand-water: var(--brand-water);
+  --color-brand-violet: var(--brand-violet);
+  --color-brand-indigo: var(--brand-indigo);
+  --color-brand-white: var(--brand-white);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-display);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+
+a,
+button {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+}
+
+button:hover,
+a:hover {
+  transform: translateY(-1px);
+}
+
+.bg-app-gradient {
+  background:
+    radial-gradient(circle at top left, rgba(64, 224, 208, 0.16), transparent 32%),
+    radial-gradient(circle at top right, rgba(138, 43, 226, 0.16), transparent 28%),
+    linear-gradient(180deg, #ffffff 0%, rgba(166, 203, 211, 0.15) 58%, rgba(166, 203, 211, 0.2) 100%);
+}
+
+.landing-premium-bg {
+  background:
+    radial-gradient(circle at 10% 8%, rgba(64, 224, 208, 0.16), transparent 24%),
+    radial-gradient(circle at 88% 9%, rgba(138, 43, 226, 0.12), transparent 21%),
+    radial-gradient(circle at 54% 18%, rgba(255, 255, 255, 0.72), transparent 18%),
+    radial-gradient(circle at 50% 30%, rgba(166, 203, 211, 0.14), transparent 26%),
+    linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.98) 18%, rgba(166, 203, 211, 0.1) 58%, rgba(166, 203, 211, 0.16) 100%);
+}
+
+.landing-spirit-texture {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.9)),
+    url("/images/textures/img8.jpeg");
+  background-size: cover;
+  background-position: center;
+  mix-blend-mode: screen;
+  opacity: 0.075;
+  filter: saturate(0.75) blur(1px);
+}
+
+.landing-hero-light {
+  background:
+    radial-gradient(circle at 52% 20%, rgba(255, 255, 255, 0.75), transparent 18%),
+    radial-gradient(circle at 38% 24%, rgba(64, 224, 208, 0.1), transparent 22%),
+    radial-gradient(circle at 66% 22%, rgba(138, 43, 226, 0.08), transparent 24%);
+}
+
+.landing-section-fade {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.58) 36%, rgba(255, 255, 255, 0.16) 100%);
+}
+
+.bg-dashboard-shell {
+  background:
+    radial-gradient(circle at top right, rgba(64, 224, 208, 0.14), transparent 24%),
+    radial-gradient(circle at top left, rgba(138, 43, 226, 0.14), transparent 22%),
+    linear-gradient(180deg, #ffffff 0%, rgba(166, 203, 211, 0.16) 100%);
+}
+
+.premium-card {
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(10px);
+}
+
+.lumina-badge {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(166, 203, 211, 0.18));
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 10px 24px rgba(75, 0, 130, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+}
+
+.lumina-icon-shell {
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.9), transparent 34%),
+    linear-gradient(180deg, rgba(166, 203, 211, 0.22), rgba(255, 255, 255, 0.7));
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 10px 24px rgba(75, 0, 130, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.lumina-card-line {
+  background: linear-gradient(90deg, rgba(64, 224, 208, 0.32), rgba(138, 43, 226, 0.22), transparent);
+}
+
+.section-shell {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.hero-curve {
+  clip-path: ellipse(85% 100% at 50% 0%);
+}
+
+.hero-image-glow {
+  background:
+    radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.9), transparent 30%),
+    linear-gradient(135deg, rgba(138, 43, 226, 0.18), rgba(64, 224, 208, 0.12));
+}
+
+.hero-image-shell {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04)),
+    rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  box-shadow:
+    0 30px 80px rgba(90, 60, 160, 0.18),
+    0 0 0 1px rgba(138, 43, 226, 0.08),
+    0 0 42px rgba(64, 224, 208, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(10px);
+}
+
+.hero-image-premium-overlay {
+  background:
+    linear-gradient(135deg, rgba(75, 0, 130, 0.12) 0%, rgba(75, 0, 130, 0.02) 34%, rgba(64, 224, 208, 0.12) 100%),
+    radial-gradient(circle at 72% 18%, rgba(255, 255, 255, 0.28), transparent 20%),
+    radial-gradient(circle at 28% 20%, rgba(64, 224, 208, 0.16), transparent 26%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+}
+
+.hero-image-stage-overlay {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.94) 18%, rgba(255, 255, 255, 0.52) 38%, rgba(255, 255, 255, 0.08) 62%, rgba(64, 224, 208, 0.04) 82%, rgba(138, 43, 226, 0.06) 100%),
+    radial-gradient(circle at 18% 10%, rgba(255, 248, 232, 0.34), transparent 18%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.05));
+}
+
+.hero-image-mobile-overlay {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.04)),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.02) 48%, rgba(138, 43, 226, 0.05) 100%);
+}
+
+.hero-image-blend {
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.2) 10%, #000 22%, #000 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.2) 10%, #000 22%, #000 100%);
+}
+
+.hero-image-blend-overlay {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.92) 14%, rgba(255, 255, 255, 0.52) 30%, rgba(255, 255, 255, 0.08) 52%, rgba(64, 224, 208, 0.06) 76%, rgba(138, 43, 226, 0.08) 100%),
+    radial-gradient(circle at 72% 18%, rgba(255, 255, 255, 0.24), transparent 18%),
+    radial-gradient(circle at 90% 22%, rgba(64, 224, 208, 0.1), transparent 22%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.04));
+}
+
+.hero-spa-scene {
+  background:
+    radial-gradient(circle at 52% 20%, rgba(255, 255, 255, 0.95), transparent 18%),
+    radial-gradient(circle at 72% 18%, rgba(138, 43, 226, 0.24), transparent 24%),
+    linear-gradient(180deg, rgba(64, 224, 208, 0.14) 0%, rgba(166, 203, 211, 0.2) 26%, rgba(166, 203, 211, 0.18) 38%, rgba(138, 43, 226, 0.12) 62%, rgba(255, 255, 255, 0.82) 100%);
+}
+
+.sacred-geometry {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0) 58%, rgba(255, 255, 255, 0.22) 59%, rgba(255, 255, 255, 0) 61%),
+    radial-gradient(circle at 50% 50%, rgba(64, 224, 208, 0.16) 0 1px, transparent 1px),
+    radial-gradient(circle at 25% 50%, rgba(138, 43, 226, 0.14) 0 1px, transparent 1px),
+    radial-gradient(circle at 75% 50%, rgba(138, 43, 226, 0.14) 0 1px, transparent 1px);
+  background-size: 160px 160px, 24px 24px, 24px 24px, 24px 24px;
+}
+
+.quantum-waves {
+  background:
+    radial-gradient(120% 80% at 0% 100%, rgba(64, 224, 208, 0.12), transparent 45%),
+    radial-gradient(110% 70% at 100% 0%, rgba(138, 43, 226, 0.12), transparent 42%),
+    linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.06) 48%, transparent 100%);
+}
+
+.soft-ray-overlay {
+  background:
+    radial-gradient(circle at top center, rgba(255, 255, 255, 0.4), transparent 16%),
+    conic-gradient(from 180deg at 50% 0%, rgba(255, 255, 255, 0.16), transparent 18%, rgba(64, 224, 208, 0.08) 28%, transparent 42%, rgba(138, 43, 226, 0.08) 56%, transparent 72%, rgba(255, 255, 255, 0.12) 86%, transparent);
+}
+
+.lotus-halo {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 0 22px rgba(64, 224, 208, 0.18),
+    0 0 40px rgba(138, 43, 226, 0.12);
+}
+
+.service-card-aura {
+  background:
+    radial-gradient(circle at top right, rgba(64, 224, 208, 0.1), transparent 22%),
+    radial-gradient(circle at bottom left, rgba(138, 43, 226, 0.08), transparent 24%);
+}
+
+.landing-service-card {
+  background:
+    radial-gradient(circle at 84% 14%, rgba(188, 168, 244, 0.18), transparent 24%),
+    radial-gradient(circle at 16% 18%, rgba(255, 255, 255, 0.68), transparent 18%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(245, 238, 255, 0.72));
+  border: 1px solid rgba(198, 187, 228, 0.68);
+  box-shadow:
+    0 18px 42px rgba(71, 56, 112, 0.09),
+    0 0 0 1px rgba(161, 143, 211, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease,
+    background 220ms ease;
+}
+
+.landing-service-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(191, 181, 223, 0.76);
+  box-shadow:
+    0 24px 54px rgba(77, 62, 116, 0.12),
+    0 0 0 1px rgba(194, 184, 226, 0.1),
+    0 0 32px rgba(201, 186, 233, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.76);
+}
+
+.landing-service-icon {
+  box-shadow:
+    0 12px 26px rgba(75, 0, 130, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.landing-service-arrow {
+  box-shadow:
+    0 10px 24px rgba(75, 0, 130, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.58);
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease;
+}
+
+.landing-service-card:hover .landing-service-arrow {
+  transform: translateX(2px);
+  box-shadow:
+    0 14px 28px rgba(75, 0, 130, 0.08),
+    0 0 20px rgba(185, 170, 225, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62);
+}
+
+.section-card {
+  border: 1px solid rgba(205, 198, 226, 0.6);
+  box-shadow:
+    0 24px 54px rgba(69, 55, 103, 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(18px);
+}
+
+.section-card-lavender {
+  background:
+    radial-gradient(circle at 84% 16%, rgba(192, 173, 242, 0.16), transparent 24%),
+    radial-gradient(circle at 14% 22%, rgba(255, 255, 255, 0.62), transparent 16%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(244, 238, 255, 0.74));
+}
+
+.section-card-turquoise {
+  background:
+    radial-gradient(circle at 16% 18%, rgba(132, 227, 219, 0.14), transparent 22%),
+    radial-gradient(circle at 82% 14%, rgba(255, 255, 255, 0.54), transparent 18%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(236, 248, 247, 0.74));
+}
+
+.section-card-indigo {
+  background:
+    radial-gradient(circle at 84% 16%, rgba(128, 113, 196, 0.16), transparent 24%),
+    radial-gradient(circle at 14% 18%, rgba(255, 255, 255, 0.56), transparent 16%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(238, 239, 252, 0.74));
+}
+
+.section-card-rose {
+  background:
+    radial-gradient(circle at 80% 18%, rgba(234, 203, 224, 0.18), transparent 24%),
+    radial-gradient(circle at 16% 16%, rgba(255, 255, 255, 0.56), transparent 18%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(250, 239, 246, 0.74));
+}
+
+.section-card-blend {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(124, 222, 216, 0.13), transparent 22%),
+    radial-gradient(circle at 86% 18%, rgba(178, 159, 231, 0.15), transparent 24%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(241, 240, 252, 0.74));
+}
+
+.section-card-mist {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(146, 225, 220, 0.1), transparent 20%),
+    radial-gradient(circle at 82% 16%, rgba(191, 178, 232, 0.12), transparent 22%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(241, 246, 248, 0.76));
+}
+
+.glass-panel {
+  border: 1px solid rgba(211, 204, 231, 0.62);
+  box-shadow:
+    0 18px 38px rgba(72, 58, 108, 0.07),
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+}
+
+.glass-panel-lavender {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(245, 238, 255, 0.72));
+}
+
+.glass-panel-turquoise {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(236, 248, 246, 0.72));
+}
+
+.glass-panel-indigo {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(238, 239, 252, 0.72));
+}
+
+.glass-panel-rose {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(249, 238, 245, 0.72));
+}
+
+.glass-panel-blend {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(241, 240, 252, 0.72));
+}
+
+.glass-panel-mist {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(239, 245, 247, 0.74));
+}
+
+.dashboard-banner {
+  background:
+    radial-gradient(circle at top right, rgba(64, 224, 208, 0.35), transparent 28%),
+    radial-gradient(circle at bottom center, rgba(255, 255, 255, 0.82), transparent 32%),
+    linear-gradient(135deg, rgba(166, 203, 211, 0.34) 0%, #ffffff 36%, rgba(138, 43, 226, 0.12) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 18px 40px rgba(75, 0, 130, 0.12);
+}
+
+.purple-ring {
+  box-shadow:
+    0 0 0 1px rgba(138, 43, 226, 0.1),
+    0 16px 40px rgba(64, 224, 208, 0.14);
+}
+
+.lotus-watermark {
+  background:
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.2), transparent 60%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04));
+}
+
+.auth-cosmic-bg {
+  background:
+    radial-gradient(circle at top center, rgba(255, 255, 255, 0.3), transparent 16%),
+    radial-gradient(circle at 15% 18%, rgba(64, 224, 208, 0.26), transparent 26%),
+    radial-gradient(circle at 84% 20%, rgba(138, 43, 226, 0.3), transparent 24%),
+    linear-gradient(135deg, #4b0082 0%, #253b8c 22%, #40e0d0 100%);
+}
+
+.auth-glass-card {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08)),
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.12), transparent 34%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 28px 80px rgba(8, 23, 46, 0.34),
+    0 0 0 1px rgba(138, 43, 226, 0.08),
+    0 0 50px rgba(138, 43, 226, 0.12),
+    0 0 80px rgba(64, 224, 208, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(22px);
+}
+
+.auth-energy-overlay {
+  background:
+    radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.32), transparent 12%),
+    radial-gradient(circle at 10% 30%, rgba(64, 224, 208, 0.18), transparent 22%),
+    radial-gradient(circle at 90% 26%, rgba(138, 43, 226, 0.2), transparent 24%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(75, 0, 130, 0.36));
+}
+
+.gold-text {
+  color: var(--brand-white);
+}
+
+.gold-glow {
+  box-shadow: var(--glow-gold-subtle);
+}
+
+.gradient-spiritual {
+  background: var(--gradient-spiritual);
+}
+
+.gradient-soft {
+  background: var(--gradient-soft);
+}
+
+.gradient-night {
+  background: var(--gradient-night);
+}
+
+.glow-turquoise {
+  box-shadow: var(--glow-turquoise);
+}
+
+.glow-violet {
+  box-shadow: var(--glow-violet);
+}
+
+.glow-gold-subtle {
+  box-shadow: var(--glow-gold-subtle);
+}
+
+.auth-input {
+  height: 3.35rem;
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.08));
+  padding-inline: 1rem;
+  color: white;
+  outline: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 10px 20px rgba(8, 23, 46, 0.12);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.auth-input::placeholder {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.auth-input:focus {
+  border-color: rgba(138, 43, 226, 0.72);
+  box-shadow:
+    0 0 0 1px rgba(138, 43, 226, 0.4),
+    0 0 24px rgba(138, 43, 226, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.1));
+}
